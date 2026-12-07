@@ -1,6 +1,6 @@
 ---
 name: indicpdf-documents
-description: Use when someone shares or describes a document in an Indian language (Hindi, Marathi, Telugu, Kannada, Tamil, Bengali, Gujarati, Malayalam, Odia, Punjabi, Sanskrit) that needs converting, especially text that copies out as Latin letters or symbols because it was typed in an old font such as Kruti Dev, DevLys, Chanakya, Anu, Nudi, Bamini, SutonnyMJ, Shree-Lipi or Akruti, a scanned Indian-language PDF that must become editable Word, an old PageMaker file, or text to be written in another Indian script.
+description: Use when someone shares or describes a document in an Indian language (Hindi, Marathi, Telugu, Kannada, Tamil, Bengali, Gujarati, Malayalam, Odia, Punjabi, Sanskrit) that needs converting, especially text that copies out as Latin letters or symbols because it was typed in an old font such as Kruti Dev, DevLys, Chanakya, Anu, Nudi, Bamini, SutonnyMJ, Shree-Lipi or Akruti, a scanned Indian-language PDF that must become editable Word, an old PageMaker file, or text to be written in another Indian script. Also when someone is about to publish a book file (PDF, Word or EPUB, in any language) on Kindle (KDP), Google Play Books or a print-on-demand service and wants to know what the platform's upload rules would turn back.
 ---
 
 # Indian-language documents with IndicPDF
@@ -44,6 +44,16 @@ the file and convert it with IndicPDF.
   a machine and should be reviewed before official use.
 - A Unicode Word file or PDF to be set in Adobe PageMaker in an old font
   (Kruti Dev, Anu, Nudi, Bamini and others): `convert_to_pagemaker`.
+- A book file (PDF, Word or EPUB, in any language) about to go to a
+  publishing platform: `check_book_file`, with `platforms` set to where it is
+  going (for example `kdp_paperback`, `kdp_ebook_world`, `google_play_books`,
+  `ingramspark_print`). It reports what that platform's upload rules would turn
+  back (fonts not embedded, page size, margins, page count, picture sharpness,
+  language, file type) with the page of each, and does not change the file.
+  Pass on that the report is IndicPDF's own checks and the platform makes the
+  final decision: never tell the person the book is approved or ready.
+  Fixes such as a print-ready PDF or embedding missing fonts are made on
+  indicpdf.in, not here.
 - A conversion that is still running: `get_job` with its job id.
 - Credits and free allowance: `get_balance`.
 

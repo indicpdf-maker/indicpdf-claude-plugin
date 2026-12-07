@@ -14,7 +14,11 @@ With it, Claude can:
 - read scans and photos of pages with OCR;
 - translate documents between English and Indian languages;
 - write Unicode text in an old font for Adobe PageMaker;
-- say what a document is (language, font, scanned or not) before converting it.
+- say what a document is (language, font, scanned or not) before converting it;
+- check a book's PDF, Word or EPUB file against the upload rules of Kindle
+  (KDP), Google Play Books and print-on-demand services (IngramSpark, Lulu,
+  BookVault, Pothi) before it is published, page by page. The file is not
+  changed, and the platform makes the final decision.
 
 ## Setup
 
