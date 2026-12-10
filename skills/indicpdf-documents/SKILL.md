@@ -53,17 +53,18 @@ the file and convert it with IndicPDF.
   Pass on that the report is IndicPDF's own checks and the platform makes the
   final decision: never tell the person the book is approved or ready.
   Fixes such as a print-ready PDF or embedding missing fonts are made on
-  indicpdf.in, not here.
+  the IndicPDF website, not here.
 - A conversion that is still running: `get_job` with its job id.
 - Credits and free allowance: `get_balance`.
 
 ## Getting the file
 
 The connector cannot receive a file attached to this conversation. Call
-`get_upload_link` and give the person the link to upload the file on
+`get_upload_link` and pass on what it returns, so the person can upload the file on
 IndicPDF's page. When they say it is uploaded, call the conversion tool without
 `file_id` to use the newest upload, or use `list_my_files` to pick one. If the
-file is at a public https address, pass it as `file_url` instead.
+file is already online where anyone can open it, pass its location as
+`file_url` instead.
 
 ## Prices: always ask first
 
@@ -72,11 +73,12 @@ replies with a price in credits (1 credit = 1 rupee) and does nothing. Tell the
 person the price and ask. Only if they clearly agree, call the same tool again
 with the same file and `confirm_credits` set to exactly that price. Never set
 `confirm_credits` without their agreement, and never on a price they have not
-seen. Credits are bought by the person on indicpdf.in; do not offer to buy them.
+seen. Credits are bought by the person on the IndicPDF website; do not offer to
+buy them.
 
 ## Results
 
-A finished conversion gives a download link that works for up to 4 hours. Give
-the link to the person, with the summary the tool returns (pages, fonts found,
+A finished conversion returns where the result can be fetched, for up to 4
+hours. Pass that on to the person, with the summary the tool returns (pages, fonts found,
 anything flagged for review). If a conversion takes longer, the tool returns a
 job id; check it again with `get_job` after a short wait.
